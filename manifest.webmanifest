@@ -1,0 +1,19 @@
+{
+  "name": "SPECTRUM PRO",
+  "short_name": "Spectrum Pro",
+  "description": "Analisador profissional de espectro de áudio em tempo real com 240 bandas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#080d16",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
