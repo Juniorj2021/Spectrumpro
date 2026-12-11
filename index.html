@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#223247;--muted:#8293a8;--cyan:#26d9ff;--lime:#c5ff45;--white:#f3f7fc;--red:#ff5d70}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#16304a 0,#080d16 52%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .app{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px) 35px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2b6076;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12384a,#101a29);color:var(--cyan);font-size:22px;box-shadow:0 0 24px #26d9ff20}.brand h1{font-size:19px;letter-spacing:.16em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:2px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{width:8px;height:8px;border-radius:50%;background:#627286}.dot.live{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(260px,46vh,470px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.install-card{padding:13px 15px;margin:-8px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.install-copy strong{display:block;font-size:12px;letter-spacing:.04em}.install-copy span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.install-help{padding:14px;margin:-5px 0 14px;color:#c0cede;font-size:12px}.install-help ol{padding-left:20px;margin:8px 0}.install-help li{margin:6px 0}.install-help strong{color:var(--lime)}[hidden]{display:none!important}.share-glyph{display:inline-grid;place-items:center;width:19px;height:22px;vertical-align:middle;font-size:20px;color:var(--cyan);margin:0 3px}
+.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(260px,46vh,470px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 @media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:40vh;min-height:250px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
 </style>
 </head>
@@ -25,19 +25,8 @@
  <div class="brand"><div class="logo">〽</div><div><h1>SPECTRUM PRO</h1><small>REAL-TIME AUDIO ANALYZER</small></div></div>
  <div class="status"><span class="dot" id="dot"></span><span id="status">AGUARDANDO ÁUDIO</span></div>
 </header>
-<section class="panel install-card" id="installCard">
- <div class="install-copy"><strong id="installTitle">USE COMO APLICATIVO</strong><span id="installSubtitle">Adicione o Spectrum Pro à tela inicial do iPhone.</span></div>
- <button class="btn primary" id="installButton" type="button">INSTALAR</button>
-</section>
-<section class="panel install-help" id="installHelp" hidden>
- <strong>Adicionar à Tela de Início no iPhone</strong>
- <ol>
-  <li>Toque no botão <strong>Compartilhar</strong> do navegador <span class="share-glyph">□↑</span>.</li>
-  <li>Role o menu e escolha <strong>Adicionar à Tela de Início</strong>.</li>
-  <li>Confirme em <strong>Adicionar</strong>, no canto superior direito.</li>
- </ol>
- <span>O ícone do Spectrum Pro ficará na tela inicial e abrirá em modo de aplicativo. Se a opção não aparecer no Chrome, abra este endereço no Safari e repita os passos.</span>
-</section>
+
+
 <section class="panel visual">
  <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · 240 BANDS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
  <div class="canvas-wrap"><canvas id="spectrum" aria-label="Gráfico de espectro de áudio"></canvas></div>
@@ -164,42 +153,6 @@ function stop(){
  cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
  stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);draw();
 }
-// PWA installation: iOS requires the browser's Share > Add to Home Screen flow.
-let deferredInstallPrompt=null;
-const installCard=$('installCard'),installButton=$('installButton'),installHelp=$('installHelp');
-const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const isStandalone=()=>navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
-function refreshInstallUI(){
- if(isStandalone()){
-  $('installTitle').textContent='SPECTRUM PRO INSTALADO';
-  $('installSubtitle').textContent='O aplicativo já está na sua tela inicial.';
-  installButton.textContent='INSTALADO';installButton.disabled=true;installHelp.hidden=true;
- }else if(isIOS){
-  $('installTitle').textContent='ADICIONE À TELA INICIAL';
-  $('installSubtitle').textContent='Instale o Spectrum Pro como aplicativo no iPhone.';
-  installButton.textContent='COMO INSTALAR';installButton.disabled=false;
- }else if(deferredInstallPrompt){
-  $('installTitle').textContent='INSTALE O SPECTRUM PRO';
-  $('installSubtitle').textContent='Acesse o analisador diretamente pela tela inicial.';
-  installButton.textContent='INSTALAR';installButton.disabled=false;
- }else{
-  $('installTitle').textContent='USE COMO APLICATIVO';
-  $('installSubtitle').textContent='Adicione o Spectrum Pro à tela inicial do seu aparelho.';
-  installButton.textContent='COMO INSTALAR';installButton.disabled=false;
- }
-}
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;refreshInstallUI()});
-window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;refreshInstallUI()});
-installButton.addEventListener('click',async()=>{
- if(isStandalone())return;
- if(deferredInstallPrompt){
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt=null;refreshInstallUI();return;
- }
- installHelp.hidden=!installHelp.hidden;
-});
-refreshInstallUI();
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
 $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen)analyze()});
 $('sensitivity').addEventListener('input',e=>$('sensVal').textContent=Number(e.target.value).toFixed(1)+'×');
