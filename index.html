@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d16">
-<meta name="description" content="Analisador profissional de espectro de áudio em tempo real com 240 bandas.">
+<meta name="description" content="Analisador de espectro de áudio com 240 bandas, ruído rosa e rotina de regulagem automotiva.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spectrum Pro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -49,6 +49,7 @@
  <div class="home-options">
   <button class="home-option" id="openAnalyzer" type="button"><span class="home-icon">〽</span><span><strong>ANÁLISE DE ESPECTRO</strong><small>Analise as frequências do ambiente em tempo real usando o microfone.</small></span></button>
   <button class="home-option" id="openPink" type="button"><span class="home-icon">♫</span><span><strong>ROTINA DE RUÍDO ROSA</strong><small>Gere ruído rosa para testar caixas de som e auxiliar no ajuste do equalizador.</small></span></button>
+  <button class="home-option" id="openAuto" type="button"><span class="home-icon">🚗</span><span><strong>REGULAGEM AUTOMOTIVA</strong><small>Use o microfone do celular e o ruído rosa para avaliar a resposta do som no veículo.</small></span></button>
  </div>
 </section>
 
@@ -102,9 +103,10 @@ const app=document.querySelector('.app'),fullBtn=$('fullscreenToggle');
  const homeScreen=$('homeScreen'),backHome=$('backHome'),moduleNav=$('moduleNav');
  const moduleScreens=[...document.querySelectorAll('.module-screen')];
  function showHome(){if(app.classList.contains('graph-only'))setGraphOnly(false);homeScreen.style.display='block';moduleScreens.forEach(el=>el.style.display='none');moduleNav.classList.remove('visible');}
- function showModule(which){homeScreen.style.display='none';moduleScreens.forEach(el=>el.style.display='none');if(which==='analyzer'){document.querySelector('.visual').style.display='block';document.querySelector('.controls:not(.pink-noise)').style.display='block';document.querySelector('.stats').style.display='grid';document.querySelector('.foot').style.display='block';}else{document.querySelector('.pink-noise').style.display='block';}moduleNav.classList.add('visible');window.scrollTo(0,0);}
+ function showModule(which){homeScreen.style.display='none';moduleScreens.forEach(el=>el.style.display='none');if(which==='analyzer'){document.querySelector('.visual').style.display='block';document.querySelector('.controls:not(.pink-noise)').style.display='block';document.querySelector('.stats').style.display='grid';document.querySelector('.foot').style.display='block';}else if(which==='pink'){document.querySelector('.pink-noise').style.display='block';}else if(which==='automotive'){document.querySelector('.visual').style.display='block';document.querySelector('.controls:not(.pink-noise)').style.display='block';document.querySelector('.pink-noise').style.display='block';document.querySelector('.stats').style.display='grid';document.querySelector('.foot').style.display='block';}moduleNav.classList.add('visible');window.scrollTo(0,0);}
  $('openAnalyzer').addEventListener('click',()=>showModule('analyzer'));
  $('openPink').addEventListener('click',()=>showModule('pink'));
+ $('openAuto').addEventListener('click',()=>showModule('automotive'));
  backHome.addEventListener('click',showHome);
  showHome();
 function setGraphOnly(active){
