@@ -59,7 +59,7 @@
 const canvas=document.getElementById('spectrum'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const N=240,MIN=20,MAX=20000;
-let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),lastPeak=0,dominantHz=0;
+let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
 const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
@@ -80,10 +80,22 @@ function draw(){
  for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=h-Math.max(0,Math.min(1,(levels[i]-floor)/range))*h;x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
  ctx.lineTo(left+plotW,h);ctx.closePath();
  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#c5ff45');grad.addColorStop(.38,'#26d9ff');grad.addColorStop(1,'#08749d');ctx.fillStyle=grad;ctx.globalAlpha=.17;ctx.fill();ctx.globalAlpha=1;
+ let strongest=-110,strongestIndex=0;
  for(let i=0;i<N;i++){
-  const x=left+i*barW+barW*.16, bw=Math.max(1,barW*.68),v=Math.max(0,Math.min(1,(levels[i]-floor)/range)),y=h-v*h;
+  const x=left+i*barW+barW*.07,bw=Math.max(1,barW*.86);
+  // Display lift improves visibility without altering the measured dB values.
+  const shown=levels[i]+8,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=h-v*h;
   ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';ctx.fillRect(x,y,bw,Math.max(1,h-y));
-  const py=h-Math.max(0,Math.min(1,(peaks[i]-floor)/range))*h;ctx.fillStyle='#e9f7ff';ctx.fillRect(x,py,bw,1.5);
+  const held=peaks[i]+8,py=h-Math.max(0,Math.min(1,(held-floor)/range))*h;
+  ctx.fillStyle='#dce8f4';ctx.fillRect(x,py,bw,2);
+  if(peaks[i]>strongest){strongest=peaks[i];strongestIndex=i}
+ }
+ if(strongest>-109){
+  peakHz=hzAt(strongestIndex);const px=left+(Math.log(peakHz)-logMin)/(logMax-logMin)*plotW;
+  const py=h-Math.max(0,Math.min(1,(strongest+8-floor)/range))*h;
+  ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
+  ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
+  ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-95?-6:6),Math.max(11,py-7));
  }
  // Dominant marker
  if(dominantHz>0){const x=left+(Math.log(dominantHz)-logMin)/(logMax-logMin)*plotW;ctx.strokeStyle='#c5ff45aa';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([])}
@@ -94,30 +106,23 @@ function analyze(){
  const nyquist=audioCtx.sampleRate/2,binHz=nyquist/analyser.fftSize,sens=+$('sensitivity').value,blend=+$('smoothing').value/100,floor=+$('floor').value;
  let sum=0,max=-110;
  const usableMax=Math.min(MAX,nyquist);
- // Each display band covers the logarithmic interval halfway to its neighbors.
- // Wide bands use their strongest FFT bin; narrow bands interpolate between
- // bins. Frequencies above the device Nyquist limit are shown as unavailable.
+ // Interpolate every logarithmic center so narrow bands do not disappear
+ // when their width is smaller than one FFT bin.
+ const now=performance.now(),holdMs=2400,fallDbPerSec=22;
  for(let i=0;i<N;i++){
-  const center=hzAt(i);
-  const lo=i===0?MIN:Math.sqrt(hzAt(i-1)*center);
-  const hi=i===N-1?MAX:Math.sqrt(center*hzAt(i+1));
-  let raw=-110;
-  if(center<=nyquist&&lo<=usableMax){
-   const a=Math.max(1,Math.ceil(lo/binHz));
-   const b=Math.min(data.length-2,Math.floor(Math.min(hi,usableMax)/binHz));
-   if(b>=a){
-    for(let k=a;k<=b;k++)if(data[k]>raw)raw=data[k];
-   }else{
-    const position=Math.max(1,Math.min(data.length-2,center/binHz));
-    const lower=Math.floor(position),fraction=position-lower;
-    raw=data[lower]*(1-fraction)+data[lower+1]*fraction;
-   }
+  const center=hzAt(i);let raw=-110;
+  if(center<=nyquist&&center<=usableMax){
+   const position=Math.max(1,Math.min(data.length-3,center/binHz));
+   const lower=Math.floor(position),fraction=position-lower;
+   const interpolated=data[lower]*(1-fraction)+data[lower+1]*fraction;
+   const local=Math.max(data[lower-1],data[lower],data[lower+1],data[lower+2]);
+   raw=interpolated*.72+local*.28;
   }
   const v=Math.max(-110,Math.min(0,raw+20*Math.log10(sens)));
   levels[i]=levels[i]*blend+v*(1-blend);
-  peaks[i]=Math.max(levels[i],peaks[i]-.22);
-  if(levels[i]>max)max=levels[i];
-  sum+=levels[i];
+  if(levels[i]>=peaks[i]){peaks[i]=levels[i];peakTimes[i]=now}
+  else if(now-peakTimes[i]>holdMs)peaks[i]=Math.max(levels[i],peaks[i]-fallDbPerSec/60);
+  if(levels[i]>max)max=levels[i];sum+=levels[i];
  }
  // Estimate the strongest actual FFT peak, with parabolic interpolation
  // between adjacent bins for a more precise frequency readout.
@@ -143,7 +148,7 @@ async function start(){
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   await audioCtx.resume();analyser=audioCtx.createAnalyser();analyser.fftSize=32768;analyser.minDecibels=-110;analyser.maxDecibels=0;analyser.smoothingTimeConstant=0;
   source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);
-  levels.fill(-110);peaks.fill(-110);lastPeak=-110;frozen=false;
+  levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);lastPeak=-110;frozen=false;
   $('dot').classList.add('live');$('status').textContent='ANALISANDO';$('notice').textContent='Microfone ativo. O áudio é processado somente neste aparelho.';
   $('freeze').disabled=false;$('stop').disabled=false;$('freeze').textContent='Ⅱ CONGELAR';
   analyze();
@@ -151,7 +156,7 @@ async function start(){
 }
 function stop(){
  cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
- stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);draw();
+ stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);draw();
 }
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
 $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen)analyze()});
