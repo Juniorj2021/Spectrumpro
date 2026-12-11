@@ -102,7 +102,7 @@ function draw(){
  }
  let strongest=-110,strongestIndex=-1;
  for(let i=0;i<N;i++){
-  const bw=Math.max(1,barW*.62),x=left+i*barW+(barW-bw)/2;
+  const bw=Math.max(1.6,barW*.9),x=left+i*barW+(barW-bw)/2;
   const shown=levels[i],v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(levels[i]);
   if(mode==='bars'||mode==='hybrid'){
    ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';
