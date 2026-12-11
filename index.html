@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#223247;--muted:#8293a8;--cyan:#26d9ff;--lime:#c5ff45;--white:#f3f7fc;--red:#ff5d70}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#16304a 0,#080d16 52%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .app{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px) 35px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2b6076;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12384a,#101a29);color:var(--cyan);font-size:22px;box-shadow:0 0 24px #26d9ff20}.brand h1{font-size:19px;letter-spacing:.16em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:2px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{width:8px;height:8px;border-radius:50%;background:#627286}.dot.live{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(260px,46vh,470px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font:700 12px inherit;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(260px,46vh,470px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 @media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:40vh;min-height:250px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
 </style>
 </head>
@@ -45,7 +45,7 @@
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Resolução</span><strong>240 <em>bandas</em></strong></div>
 </section>
-<p class="foot">PROCESSAMENTO LOCAL · O ÁUDIO NÃO É GRAVADO NEM ENVIADO</p>
+<p class="foot">240 PONTOS DE EXIBIÇÃO · RESOLUÇÃO REAL LIMITADA PELA FFT · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
 <script>
 (()=>{
@@ -86,18 +86,31 @@ function analyze(){
  if(!analyser||frozen)return;
  const data=new Float32Array(analyser.frequencyBinCount);analyser.getFloatFrequencyData(data);
  const nyquist=audioCtx.sampleRate/2,binHz=nyquist/analyser.fftSize,sens=+$('sensitivity').value,blend=+$('smoothing').value/100,floor=+$('floor').value;
- let sum=0,max=-110,maxIndex=0;
+ let sum=0,max=-110;
+ // Sample the FFT on a logarithmic frequency axis. Interpolation avoids empty
+ // display bands when a band's width is narrower than one FFT bin.
  for(let i=0;i<N;i++){
-  const lo=hzAt(i),hi=hzAt(i+1<N?i+1:i)* (i===N-1?Math.pow(MAX/MIN,1/(N-1)):1);
-  let a=Math.max(1,Math.floor(lo/binHz)),b=Math.min(data.length-1,Math.ceil(hi/binHz)),v=-110;
-  for(let j=a;j<=b;j++)if(data[j]>v)v=data[j];
-  v=Math.max(-110,Math.min(0,v+20*Math.log10(sens)));
+  const position=hzAt(i)/binHz;
+  const lower=Math.max(1,Math.min(data.length-2,Math.floor(position)));
+  const fraction=Math.max(0,Math.min(1,position-lower));
+  const raw=data[lower]*(1-fraction)+data[lower+1]*fraction;
+  const v=Math.max(-110,Math.min(0,raw+20*Math.log10(sens)));
   levels[i]=levels[i]*blend+v*(1-blend);
   peaks[i]=Math.max(levels[i],peaks[i]-.22);
-  if(levels[i]>max){max=levels[i];maxIndex=i}
+  if(levels[i]>max)max=levels[i];
   sum+=levels[i];
  }
- dominantHz=hzAt(maxIndex);lastPeak=Math.max(max,lastPeak-.12);
+ // Estimate the strongest actual FFT peak, with parabolic interpolation
+ // between adjacent bins for a more precise frequency readout.
+ const firstBin=Math.max(1,Math.ceil(MIN/binHz));
+ const lastBin=Math.min(data.length-2,Math.floor(MAX/binHz));
+ let peakBin=firstBin;
+ for(let k=firstBin+1;k<=lastBin;k++)if(data[k]>data[peakBin])peakBin=k;
+ const y0=data[peakBin-1],y1=data[peakBin],y2=data[peakBin+1];
+ const curvature=y0-2*y1+y2;
+ const offset=curvature===0?0:Math.max(-.5,Math.min(.5,.5*(y0-y2)/curvature));
+ dominantHz=(peakBin+offset)*binHz;
+ lastPeak=Math.max(max,lastPeak-.12);
  $('dominant').innerHTML=(dominantHz>=1000?(dominantHz/1000).toFixed(2)+' <em>kHz</em>':Math.round(dominantHz)+' <em>Hz</em>');
  $('average').innerHTML=(sum/N).toFixed(1)+' <em>dBFS</em>';
  $('maxPeak').innerHTML=max.toFixed(1)+' <em>dBFS</em>';
