@@ -50,7 +50,7 @@
  <div class="panel stat"><span>Frequência dominante</span><strong id="dominant">— <em>Hz</em></strong></div>
  <div class="panel stat"><span>Nível médio</span><strong id="average">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
- <div class="panel stat"><span>Pico a investigar</span><strong id="peakFreq">— <em>Hz</em></strong></div>
+ <div class="panel stat"><span>Pico</span><strong id="peakFreq">— <em>Hz</em></strong></div>
 </section>
 <p class="foot">240 PONTOS DE ANÁLISE · FAIXA DE 20 Hz A 24 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
@@ -125,7 +125,7 @@ function draw(){
   ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
   ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
-  ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO A INVESTIGAR '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-145?-6:6),Math.max(11,py-7));
+  ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-145?-6:6),Math.max(11,py-7));
   $('peakFreq').innerHTML=(peakHz>=1000?(peakHz/1000).toFixed(2)+' <em>kHz</em>':peakHz.toFixed(1)+' <em>Hz</em>');
  }
 }
