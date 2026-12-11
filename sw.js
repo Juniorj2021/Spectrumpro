@@ -1,4 +1,4 @@
-const CACHE='spectrum-pro-v2';
+const CACHE='spectrum-pro-v3';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
