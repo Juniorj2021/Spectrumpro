@@ -28,7 +28,7 @@
 
 
 <section class="panel visual">
- <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · 240 BANDS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
+ <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · 60 BANDS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
  <div class="graph-tools"><label for="graphMode">VISUALIZAÇÃO</label><select id="graphMode" aria-label="Tipo de gráfico"><option value="bars">Barras</option><option value="line">Linha</option><option value="area">Área preenchida</option><option value="points">Pontos</option><option value="hybrid">Barras + linha</option></select></div>
  <div class="canvas-wrap"><canvas id="spectrum" aria-label="Gráfico de espectro de áudio"></canvas></div>
  <div class="scale"><span>20 Hz</span><span>50 Hz</span><span>100 Hz</span><span>500 Hz</span><span>1 kHz</span><span>5 kHz</span><span>10 kHz</span><span>20 kHz</span></div>
@@ -50,16 +50,16 @@
  <div class="panel stat"><span>Frequência dominante</span><strong id="dominant">— <em>Hz</em></strong></div>
  <div class="panel stat"><span>Nível médio</span><strong id="average">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
- <div class="panel stat"><span>Resolução</span><strong>240 <em>bandas</em></strong></div>
+ <div class="panel stat"><span>Resolução</span><strong>60 <em>bandas</em></strong></div>
 </section>
-<p class="foot">240 PONTOS DE EXIBIÇÃO · RESOLUÇÃO REAL LIMITADA PELA FFT · ÁUDIO PROCESSADO LOCALMENTE</p>
+<p class="foot">60 BANDAS DE EXIBIÇÃO · RESOLUÇÃO REAL LIMITADA PELA FFT · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
 <script>
 (()=>{
 'use strict';
 const canvas=document.getElementById('spectrum'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const N=240,MIN=20,MAX=20000;
+const N=60,MIN=20,MAX=20000;
 let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,wakeLock=null,loopRunning=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
 const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
