@@ -42,7 +42,7 @@
  <div class="control-grid">
   <div class="control"><label for="sensitivity">Sensibilidade <output id="sensVal">1.0×</output></label><input id="sensitivity" type="range" min=".3" max="3" step=".1" value="1"></div>
   <div class="control"><label for="smoothing">Suavização <output id="smoothVal">35%</output></label><input id="smoothing" type="range" min="0" max="90" step="5" value="35"></div>
-  <div class="control"><label for="floor">Escala inferior <output id="floorVal">−90 dB</output></label><input id="floor" type="range" min="-110" max="-50" step="5" value="-90"></div>
+  <div class="control"><label for="floor">Escala inferior <output id="floorVal">−100 dB</output></label><input id="floor" type="range" min="-110" max="-50" step="5" value="-100"></div>
  </div>
  <div class="notice" id="notice">Toque em “Iniciar microfone” e permita o acesso ao microfone para começar.</div>
 </section>
@@ -52,14 +52,14 @@
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Pico a investigar</span><strong id="peakFreq">— <em>Hz</em></strong></div>
 </section>
-<p class="foot">15 BANDAS DE EXIBIÇÃO · FAIXA DE 25 Hz A 16 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
+<p class="foot">60 BANDAS DE EXIBIÇÃO · FAIXA DE 25 Hz A 16 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
 <script>
 (()=>{
 'use strict';
 const canvas=document.getElementById('spectrum'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const N=15,MIN=25,MAX=16000;
+const N=60,MIN=25,MAX=16000;
 let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,wakeLock=null,loopRunning=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
 const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
@@ -142,12 +142,14 @@ function analyze(){
  const now=performance.now(),holdMs=2400,fallDbPerSec=22;
  for(let i=0;i<N;i++){
   const center=hzAt(i);let raw=-110;
-  if(center<=nyquist&&center<=usableMax){
-   const position=Math.max(1,Math.min(data.length-3,center/binHz));
-   const lower=Math.floor(position),fraction=position-lower;
-   const interpolated=data[lower]*(1-fraction)+data[lower+1]*fraction;
-   const local=Math.max(data[lower-1],data[lower],data[lower+1],data[lower+2]);
-   raw=interpolated*.72+local*.28;
+  // Each display band measures the strongest FFT bin inside its own
+  // logarithmic frequency interval, rather than sampling one center point.
+  const bandLow=i===0?MIN:Math.sqrt(hzAt(i-1)*center);
+  const bandHigh=i===N-1?MAX:Math.sqrt(center*hzAt(i+1));
+  if(center<=nyquist&&bandLow<=usableMax){
+   const first=Math.max(1,Math.floor(bandLow/binHz));
+   const last=Math.min(data.length-2,Math.ceil(Math.min(bandHigh,usableMax)/binHz));
+   for(let k=first;k<=last;k++)if(data[k]>raw)raw=data[k];
   }
   const v=Math.max(-110,Math.min(0,raw+20*Math.log10(sens)));
   levels[i]=levels[i]*blend+v*(1-blend);
