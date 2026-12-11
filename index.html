@@ -28,10 +28,10 @@
 
 
 <section class="panel visual">
- <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · 15 BANDS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
- <div class="graph-tools"><label for="graphMode">VISUALIZAÇÃO</label><select id="graphMode" aria-label="Tipo de gráfico"><option value="bars">Barras</option><option value="line">Linha</option><option value="area">Área preenchida</option><option value="points">Pontos</option><option value="hybrid">Barras + linha</option></select></div>
+ <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · ESPECTRO CONTÍNUO · 240 PONTOS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
+ <div class="graph-tools"><label for="graphMode">VISUALIZAÇÃO</label><select id="graphMode" aria-label="Tipo de gráfico"><option value="bars">Barras</option><option value="line" selected>Linha contínua</option><option value="area">Área preenchida</option><option value="points">Pontos</option><option value="hybrid">Barras + linha</option></select></div>
  <div class="canvas-wrap"><canvas id="spectrum" aria-label="Gráfico de espectro de áudio"></canvas></div>
- <div class="scale"><span>25 Hz</span><span>50 Hz</span><span>100 Hz</span><span>500 Hz</span><span>1 kHz</span><span>4 kHz</span><span>8 kHz</span><span>16 kHz</span></div>
+ <div class="scale"><span>20 Hz</span><span>50 Hz</span><span>100 Hz</span><span>250 Hz</span><span>500 Hz</span><span>1 kHz</span><span>2 kHz</span><span>5 kHz</span><span>10 kHz</span><span>24 kHz</span></div>
 </section>
 <section class="panel controls">
  <div class="actions">
@@ -52,14 +52,14 @@
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Pico a investigar</span><strong id="peakFreq">— <em>Hz</em></strong></div>
 </section>
-<p class="foot">60 BANDAS DE EXIBIÇÃO · FAIXA DE 25 Hz A 16 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
+<p class="foot">240 PONTOS DE ANÁLISE · FAIXA DE 20 Hz A 24 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
 <script>
 (()=>{
 'use strict';
 const canvas=document.getElementById('spectrum'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const N=60,MIN=25,MAX=16000;
+const N=240,MIN=20,MAX=24000;
 let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,wakeLock=null,loopRunning=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
 const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
@@ -73,7 +73,7 @@ function draw(){
  // Grid and labels
  ctx.font='10px ui-sans-serif,system-ui';ctx.textAlign='left';
  for(let d=Math.ceil(floor/10)*10;d<=0;d+=10){let y=h-(d-floor)/range*h;ctx.strokeStyle=d===0?'#34475d':'#1b2a3c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillStyle='#71849b';ctx.fillText(d+'',5,y-4)}
- const marks=[20,50,100,200,500,1000,2000,5000,10000,20000];
+ const marks=[20,50,100,250,500,1000,2000,5000,10000,24000];
  for(const f of marks){let x=36+(Math.log(f)-logMin)/(logMax-logMin)*(w-45);ctx.strokeStyle='#1b2a3c';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
  const left=38,right=8,plotW=w-left-right,barW=plotW/N;
  // Render the selected graph style without changing audio measurements.
