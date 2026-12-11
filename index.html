@@ -50,7 +50,7 @@
  <div class="panel stat"><span>Frequência dominante</span><strong id="dominant">— <em>Hz</em></strong></div>
  <div class="panel stat"><span>Nível médio</span><strong id="average">— <em>dBFS</em></strong></div>
  <div class="panel stat"><span>Pico máximo</span><strong id="maxPeak">— <em>dBFS</em></strong></div>
- <div class="panel stat"><span>Resolução</span><strong>15 <em>bandas</em></strong></div>
+ <div class="panel stat"><span>Pico a investigar</span><strong id="peakFreq">— <em>Hz</em></strong></div>
 </section>
 <p class="foot">15 BANDAS DE EXIBIÇÃO · FAIXA DE 25 Hz A 16 kHz · ÁUDIO PROCESSADO LOCALMENTE · ÁUDIO PROCESSADO LOCALMENTE</p>
 </main>
@@ -125,7 +125,8 @@ function draw(){
   const py=displayY(peaks[strongestIndex]);
   ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
   ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
-  ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-95?-6:6),Math.max(11,py-7));
+  ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO A INVESTIGAR '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-145?-6:6),Math.max(11,py-7));
+  $('peakFreq').innerHTML=(peakHz>=1000?(peakHz/1000).toFixed(2)+' <em>kHz</em>':peakHz.toFixed(1)+' <em>Hz</em>');
  }
  // Dominant marker
  if(dominantHz>0){const x=left+(Math.log(dominantHz)-logMin)/(logMax-logMin)*plotW;ctx.strokeStyle='#c5ff45aa';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([])}
@@ -229,7 +230,7 @@ async function start(){
 }
 function stop(){
  cancelAnimationFrame(raf);loopRunning=false;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
- stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);draw();
+ stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakFreq').innerHTML='— <em>Hz</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);draw();
 }
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
 $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen){keepScreenAwake();analyze()}});
