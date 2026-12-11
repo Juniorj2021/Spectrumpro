@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#223247;--muted:#8293a8;--cyan:#26d9ff;--lime:#c5ff45;--white:#f3f7fc;--red:#ff5d70}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#16304a 0,#080d16 52%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .app{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px) 35px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2b6076;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12384a,#101a29);color:var(--cyan);font-size:22px;box-shadow:0 0 24px #26d9ff20}.brand h1{font-size:19px;letter-spacing:.16em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:2px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{width:8px;height:8px;border-radius:50%;background:#627286}.dot.live{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(340px,55vh,560px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.graph-tools{display:flex;align-items:center;gap:8px;margin:0 2px 10px;flex-wrap:wrap}.graph-tools label{font-size:10px;color:var(--muted);letter-spacing:.1em}.graph-tools select{background:#172438;color:var(--white);border:1px solid #2c4058;border-radius:8px;padding:7px 10px;font:inherit;font-size:11px;min-width:145px}.canvas-wrap{height:clamp(340px,55vh,560px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 @media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:52vh;min-height:340px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
 </style>
 </head>
@@ -29,6 +29,7 @@
 
 <section class="panel visual">
  <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · 240 BANDS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
+ <div class="graph-tools"><label for="graphMode">VISUALIZAÇÃO</label><select id="graphMode" aria-label="Tipo de gráfico"><option value="bars">Barras</option><option value="line">Linha</option><option value="area">Área preenchida</option><option value="points">Pontos</option><option value="hybrid">Barras + linha</option></select></div>
  <div class="canvas-wrap"><canvas id="spectrum" aria-label="Gráfico de espectro de áudio"></canvas></div>
  <div class="scale"><span>20 Hz</span><span>50 Hz</span><span>100 Hz</span><span>500 Hz</span><span>1 kHz</span><span>5 kHz</span><span>10 kHz</span><span>20 kHz</span></div>
 </section>
@@ -76,20 +77,38 @@ function draw(){
  for(const f of marks){let x=36+(Math.log(f)-logMin)/(logMax-logMin)*(w-45);ctx.strokeStyle='#1b2a3c';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
  const left=38,right=8,plotW=w-left-right,barW=plotW/N;
  const displayY=value=>{const n=Math.max(0,Math.min(1,(value-floor)/range));return h-Math.pow(n,.68)*h};
- // Filled spectrum curve
- ctx.beginPath();ctx.moveTo(left,h);
- for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=displayY(levels[i]+20);x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
- ctx.lineTo(left+plotW,h);ctx.closePath();
- const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#c5ff45');grad.addColorStop(.38,'#26d9ff');grad.addColorStop(1,'#08749d');ctx.fillStyle=grad;ctx.globalAlpha=.17;ctx.fill();ctx.globalAlpha=1;
+ // Render the selected graph style without changing audio measurements.
+ const mode=$('graphMode').value;
+ const curvePath=()=>{
+  ctx.beginPath();
+  for(let i=0;i<N;i++){
+   const x=left+i*barW+barW*.5,y=displayY(levels[i]+20);
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+ };
+ const grad=ctx.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,'#c5ff45');grad.addColorStop(.38,'#26d9ff');grad.addColorStop(1,'#08749d');
+ if(mode==='area'){
+  curvePath();ctx.lineTo(left+plotW,h);ctx.lineTo(left,h);ctx.closePath();
+  ctx.fillStyle=grad;ctx.globalAlpha=.42;ctx.fill();ctx.globalAlpha=1;
+ }
+ if(mode==='line'||mode==='hybrid'){
+  curvePath();ctx.strokeStyle='#26d9ff';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+ }
  let strongest=-110,strongestIndex=-1;
  for(let i=0;i<N;i++){
   const x=left+i*barW+barW*.07,bw=Math.max(1,barW*.86);
-  // Display lift and nonlinear vertical scale make quieter bands easier to inspect.
   const shown=levels[i]+20,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(shown);
-  ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';ctx.fillRect(x,y,bw,Math.max(1,h-y));
+  if(mode==='bars'||mode==='hybrid'){
+   ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';
+   ctx.fillRect(x,y,bw,Math.max(1,h-y));
+  }else if(mode==='points'){
+   ctx.fillStyle='#26d9ff';ctx.beginPath();ctx.arc(x+bw/2,y,Math.max(1.5,Math.min(3.2,bw*.45)),0,Math.PI*2);ctx.fill();
+  }
   const held=peaks[i]+20,py=displayY(held);
-  ctx.fillStyle='#dce8f4';ctx.fillRect(x,py,bw,2);
-  // Pick a genuine local spectral peak, not the broad low-frequency rumble floor.
+  ctx.fillStyle='#dce8f4';
+  if(mode==='bars'||mode==='hybrid')ctx.fillRect(x,py,bw,2);
+  else ctx.fillRect(x+bw/2,py,2,3);
   if(hzAt(i)>=40&&i>1&&i<N-2&&peaks[i]>=peaks[i-1]&&peaks[i]>=peaks[i+1]){
    const prominence=peaks[i]-Math.max(peaks[i-2],peaks[i+2]);
    const score=peaks[i]+Math.min(6,Math.max(0,prominence))*0.65;
@@ -200,6 +219,7 @@ $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent
 $('sensitivity').addEventListener('input',e=>$('sensVal').textContent=Number(e.target.value).toFixed(1)+'×');
 $('smoothing').addEventListener('input',e=>$('smoothVal').textContent=e.target.value+'%');
 $('floor').addEventListener('input',e=>{$('floorVal').textContent='−'+Math.abs(+e.target.value)+' dB';draw()});
+$('graphMode').addEventListener('change',draw);
 $('floorVal').textContent='−90 dB';
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 resize();
