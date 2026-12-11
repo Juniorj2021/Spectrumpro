@@ -17,6 +17,19 @@
 .app{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px) 35px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2b6076;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12384a,#101a29);color:var(--cyan);font-size:22px;box-shadow:0 0 24px #26d9ff20}.brand h1{font-size:19px;letter-spacing:.16em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:2px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{width:8px;height:8px;border-radius:50%;background:#627286}.dot.live{background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.graph-tools{display:flex;align-items:center;gap:8px;margin:0 2px 10px;flex-wrap:wrap}.graph-tools label{font-size:10px;color:var(--muted);letter-spacing:.1em}.graph-tools select{background:#172438;color:var(--white);border:1px solid #2c4058;border-radius:8px;padding:7px 10px;font:inherit;font-size:11px;min-width:145px}.canvas-wrap{height:clamp(340px,55vh,560px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 @media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:52vh;min-height:340px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
+
+/* Graph-only landscape view */
+.app.graph-only{position:fixed;inset:0;z-index:9999;width:100%;height:100dvh;max-width:none;margin:0;padding:8px 12px;background:#080d16;display:flex;flex-direction:column;gap:0;overflow:hidden;border-radius:0}
+.app.graph-only>.top,.app.graph-only>.controls,.app.graph-only>.stats,.app.graph-only>.foot{display:none!important}
+.app.graph-only>.visual{display:flex;flex:1;min-height:0;flex-direction:column;padding:8px 10px;border-radius:12px}
+.app.graph-only .visual-head{margin-bottom:4px}
+.app.graph-only .eyebrow{display:none}
+.app.graph-only .graph-tools{margin:0 0 5px;justify-content:flex-end}
+.app.graph-only .canvas-wrap{height:auto;min-height:0;flex:1}
+.app.graph-only .scale{padding-top:5px;font-size:10px}
+.app.graph-only #fullscreenToggle{min-height:32px;padding:6px 12px;font-size:11px}
+@media(orientation:portrait) and (max-width:900px){.app.graph-only{inset:0 auto auto 0;width:100dvh;height:100vw;max-height:100dvh;transform-origin:top left;transform:rotate(90deg) translateY(-100%);padding:7px 10px}}
+@media(orientation:landscape) and (max-width:900px){.app.graph-only{padding:5px 9px}.app.graph-only>.visual{padding:5px 8px}.app.graph-only .scale{font-size:9px}}
 </style>
 </head>
 <body>
@@ -28,7 +41,7 @@
 
 
 <section class="panel visual">
- <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · ESPECTRO CONTÍNUO · 240 PONTOS</span><span class="readout" id="peakRead">PEAK — dBFS</span></div>
+ <div class="visual-head"><span class="eyebrow">ESPECTRO DE FREQUÊNCIA · ESPECTRO CONTÍNUO · 240 PONTOS</span><div style="display:flex;align-items:center;gap:10px"><span class="readout" id="peakRead">PEAK — dBFS</span><button class="btn" id="fullscreenToggle" type="button" aria-pressed="false">⛶ TELA CHEIA</button></div></div>
  <div class="graph-tools"><label for="graphMode">VISUALIZAÇÃO</label><select id="graphMode" aria-label="Tipo de gráfico"><option value="bars">Barras</option><option value="line" selected>Linha contínua</option><option value="area">Área preenchida</option><option value="points">Pontos</option><option value="hybrid">Barras + linha</option></select></div>
  <div class="canvas-wrap"><canvas id="spectrum" aria-label="Gráfico de espectro de áudio"></canvas></div>
  <div class="scale"><span>20 Hz</span><span>50 Hz</span><span>100 Hz</span><span>250 Hz</span><span>500 Hz</span><span>1 kHz</span><span>2 kHz</span><span>5 kHz</span><span>10 kHz</span><span>24 kHz</span></div>
@@ -65,6 +78,17 @@ const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
 new ResizeObserver(resize).observe(canvas);
+const app=document.querySelector('.app'),fullBtn=$('fullscreenToggle');
+function setGraphOnly(active){
+ app.classList.toggle('graph-only',active);
+ fullBtn.textContent=active?'✕ SAIR DA TELA CHEIA':'⛶ TELA CHEIA';
+ fullBtn.setAttribute('aria-pressed',String(active));
+ document.body.style.overflow=active?'hidden':'';
+ requestAnimationFrame(()=>{resize();if(audioCtx&&audioCtx.state==='running'&&!frozen&&!loopRunning)analyze()});
+}
+fullBtn.addEventListener('click',()=>setGraphOnly(!app.classList.contains('graph-only')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('graph-only'))setGraphOnly(false)});
+
 function db(v){return 20*Math.log10(Math.max(v,1e-7))}
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
