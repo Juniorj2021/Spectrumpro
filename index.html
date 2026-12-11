@@ -166,8 +166,14 @@ async function recoverAudio(){
  }catch(e){console.warn('Retomada de áudio:',e)}
 }
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible'&&analyser&&!frozen){
-  keepScreenAwake();recoverAudio();
+ if(document.visibilityState!=='visible'){
+  cancelAnimationFrame(raf);
+  loopRunning=false;
+  return;
+ }
+ if(analyser&&!frozen){
+  keepScreenAwake();
+  recoverAudio();
  }
 });
 if(audioCtx){audioCtx.addEventListener('statechange',()=>{if(document.visibilityState==='visible'&&audioCtx&&audioCtx.state!=='running')recoverAudio()})}
