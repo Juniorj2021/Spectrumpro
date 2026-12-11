@@ -80,19 +80,24 @@ function draw(){
  for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=displayY(levels[i]+20);x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
  ctx.lineTo(left+plotW,h);ctx.closePath();
  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#c5ff45');grad.addColorStop(.38,'#26d9ff');grad.addColorStop(1,'#08749d');ctx.fillStyle=grad;ctx.globalAlpha=.17;ctx.fill();ctx.globalAlpha=1;
- let strongest=-110,strongestIndex=0;
+ let strongest=-110,strongestIndex=-1;
  for(let i=0;i<N;i++){
   const x=left+i*barW+barW*.07,bw=Math.max(1,barW*.86);
-  // Display lift improves visibility without altering the measured dB values.
+  // Display lift and nonlinear vertical scale make quieter bands easier to inspect.
   const shown=levels[i]+20,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(shown);
   ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';ctx.fillRect(x,y,bw,Math.max(1,h-y));
   const held=peaks[i]+20,py=displayY(held);
   ctx.fillStyle='#dce8f4';ctx.fillRect(x,py,bw,2);
-  if(peaks[i]>strongest){strongest=peaks[i];strongestIndex=i}
+  // Pick a genuine local spectral peak, not the broad low-frequency rumble floor.
+  if(hzAt(i)>=40&&i>1&&i<N-2&&peaks[i]>=peaks[i-1]&&peaks[i]>=peaks[i+1]){
+   const prominence=peaks[i]-Math.max(peaks[i-2],peaks[i+2]);
+   const score=peaks[i]+Math.min(6,Math.max(0,prominence))*0.65;
+   if(prominence>=1.2&&score>strongest){strongest=score;strongestIndex=i}
+  }
  }
- if(strongest>-109){
+ if(strongestIndex>=0){
   peakHz=hzAt(strongestIndex);const px=left+(Math.log(peakHz)-logMin)/(logMax-logMin)*plotW;
-  const py=displayY(strongest+20);
+  const py=displayY(peaks[strongestIndex]+20);
   ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
   ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
   ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-95?-6:6),Math.max(11,py-7));
@@ -121,7 +126,7 @@ function analyze(){
   const v=Math.max(-110,Math.min(0,raw+20*Math.log10(sens)));
   levels[i]=levels[i]*blend+v*(1-blend);
   if(levels[i]>=peaks[i]){peaks[i]=levels[i];peakTimes[i]=now}
-  else if(now-peakTimes[i]>holdMs)peaks[i]=Math.max(levels[i],peaks[i]-fallDbPerSec/60);
+  else if(now-peakTimes[i]>holdMs)peaks[i]=Math.max(levels[i],peaks[i]-fallDbPerSec*((now-peakTimes[i]-holdMs)/1000));
   if(levels[i]>max)max=levels[i];sum+=levels[i];
  }
  // Estimate the strongest actual FFT peak, with parabolic interpolation
