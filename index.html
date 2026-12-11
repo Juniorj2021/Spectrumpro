@@ -114,22 +114,20 @@ function draw(){
   ctx.fillStyle='#dce8f4';
   if(mode==='bars'||mode==='hybrid')ctx.fillRect(x,py,bw,2);
   else ctx.fillRect(x+bw/2,py,2,3);
-  if(hzAt(i)>=40&&i>1&&i<N-2&&peaks[i]>=peaks[i-1]&&peaks[i]>=peaks[i+1]){
-   const prominence=peaks[i]-Math.max(peaks[i-2],peaks[i+2]);
-   const score=peaks[i]+Math.min(6,Math.max(0,prominence))*0.65;
-   if(prominence>=1.2&&score>strongest){strongest=score;strongestIndex=i}
-  }
+  // Select the highest point of the displayed peak-hold spectrum.
+  if(hzAt(i)>=20&&peaks[i]>strongest){strongest=peaks[i];strongestIndex=i}
  }
  if(strongestIndex>=0){
   peakHz=hzAt(strongestIndex);const px=left+(Math.log(peakHz)-logMin)/(logMax-logMin)*plotW;
   const py=displayY(peaks[strongestIndex]);
+  // The dotted vertical guide always shares the exact x-position of the highest peak.
+  ctx.strokeStyle='#c5ff45cc';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
   ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
   ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO A INVESTIGAR '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-145?-6:6),Math.max(11,py-7));
   $('peakFreq').innerHTML=(peakHz>=1000?(peakHz/1000).toFixed(2)+' <em>kHz</em>':peakHz.toFixed(1)+' <em>Hz</em>');
  }
- // Dominant marker
- if(dominantHz>0){const x=left+(Math.log(dominantHz)-logMin)/(logMax-logMin)*plotW;ctx.strokeStyle='#c5ff45aa';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([])}
 }
 function analyze(){
  if(!analyser||frozen)return;
