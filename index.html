@@ -20,7 +20,7 @@
 
 /* Full-bleed graph-only landscape view */
 .app.graph-only{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#080d16;display:flex;flex-direction:column;gap:0;overflow:hidden;border-radius:0}
-.app.graph-only>.top,.app.graph-only>.controls,.app.graph-only>.stats,.app.graph-only>.foot{display:none!important}
+.app.graph-only>.top,.app.graph-only>.controls,.app.graph-only>.pink-noise,.app.graph-only>.stats,.app.graph-only>.foot{display:none!important}
 .app.graph-only>.visual{position:relative;display:block;flex:1 1 0;min-width:0;min-height:0;width:100%;height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:#080d16}
 .app.graph-only .visual-head{position:absolute;right:12px;bottom:28px;z-index:5;margin:0;pointer-events:none}
 .app.graph-only .visual-head>*{pointer-events:auto}
@@ -58,6 +58,14 @@
   <div class="control"><label for="floor">Escala inferior <output id="floorVal">−100 dB</output></label><input id="floor" type="range" min="-110" max="-50" step="5" value="-100"></div>
  </div>
  <div class="notice" id="notice">Toque em “Iniciar microfone” e permita o acesso ao microfone para começar.</div>
+</section>
+<section class="panel controls pink-noise" aria-label="Gerador de ruído rosa">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div><strong>AJUSTE COM RUÍDO ROSA</strong><div class="notice" style="margin-top:5px">Gera um sinal de teste para ajustar o equalizador e verificar a resposta do ambiente.</div></div>
+  <div class="actions"><button class="btn primary" id="pinkStart" type="button">▶ INICIAR RUÍDO ROSA</button><button class="btn stop" id="pinkStop" type="button" disabled>■ PARAR</button></div>
+ </div>
+ <div class="control" style="margin-top:14px"><label for="pinkVolume">Volume do ruído <output id="pinkVolumeVal">−24 dB</output></label><input id="pinkVolume" type="range" min="-45" max="-6" step="1" value="-24"></div>
+ <div class="notice" id="pinkNotice">Use volume baixo inicialmente. Evite iniciar com o microfone ou caixas em volume elevado para prevenir microfonia.</div>
 </section>
 <section class="stats">
  <div class="panel stat"><span>Frequência dominante</span><strong id="dominant">— <em>Hz</em></strong></div>
@@ -256,6 +264,40 @@ function stop(){
  cancelAnimationFrame(raf);loopRunning=false;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
  stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakFreq').innerHTML='— <em>Hz</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);draw();
 }
+
+let pinkCtx=null,pinkNode=null,pinkGain=null,pinkRunning=false;
+function pinkVolume(){return Math.pow(10,(+$('pinkVolume').value)/20)}
+function startPink(){
+ if(pinkRunning)return;
+ try{
+  pinkCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const size=4096;pinkNode=pinkCtx.createScriptProcessor(size,0,1);pinkGain=pinkCtx.createGain();
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  pinkNode.onaudioprocess=e=>{
+   const out=e.outputBuffer.getChannelData(0);
+   for(let i=0;i<out.length;i++){
+    const white=Math.random()*2-1;
+    b0=.99886*b0+white*.0555179;b1=.99332*b1+white*.0750759;
+    b2=.969*b2+white*.153852;b3=.8665*b3+white*.3104856;
+    b4=.55*b4+white*.5329522;b5=-.7616*b5-white*.016898;
+    const pink=(b0+b1+b2+b3+b4+b5+b6+white*.5362)*.11;
+    b6=white*.115926;out[i]=pink;
+   }
+  };
+  pinkGain.gain.value=pinkVolume();pinkNode.connect(pinkGain);pinkGain.connect(pinkCtx.destination);
+  pinkRunning=true;$('pinkStart').disabled=true;$('pinkStop').disabled=false;
+  $('pinkNotice').textContent='Ruído rosa ativo. Ajuste o volume gradualmente e observe o espectro com o microfone.';
+ }catch(err){$('pinkNotice').textContent='Não foi possível iniciar o gerador de ruído rosa neste navegador.';console.error(err)}
+}
+async function stopPink(){
+ if(pinkNode){pinkNode.disconnect();pinkNode.onaudioprocess=null;pinkNode=null}
+ if(pinkCtx){await pinkCtx.close();pinkCtx=null}
+ pinkGain=null;pinkRunning=false;$('pinkStart').disabled=false;$('pinkStop').disabled=true;
+ $('pinkNotice').textContent='Ruído rosa desligado.';
+}
+$('pinkStart').addEventListener('click',startPink);$('pinkStop').addEventListener('click',stopPink);
+$('pinkVolume').addEventListener('input',e=>{const v=+e.target.value;$('pinkVolumeVal').textContent='−'+Math.abs(v)+' dB';if(pinkGain)pinkGain.gain.setTargetAtTime(pinkVolume(),pinkCtx.currentTime,.03)});
+
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
 $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen){keepScreenAwake();analyze()}});
 $('sensitivity').addEventListener('input',e=>$('sensVal').textContent=Number(e.target.value).toFixed(1)+'×');
