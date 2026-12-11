@@ -74,7 +74,8 @@ function draw(){
  for(let d=Math.ceil(floor/10)*10;d<=0;d+=10){let y=h-(d-floor)/range*h;ctx.strokeStyle=d===0?'#34475d':'#1b2a3c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillStyle='#71849b';ctx.fillText(d+'',5,y-4)}
  const marks=[20,50,100,200,500,1000,2000,5000,10000,20000];
  for(const f of marks){let x=36+(Math.log(f)-logMin)/(logMax-logMin)*(w-45);ctx.strokeStyle='#1b2a3c';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
- const left=38,right=8,plotW=w-left-right,barW=plotW/N;\n const displayY=value=>{const n=Math.max(0,Math.min(1,(value-floor)/range));return h-Math.pow(n,.68)*h};
+ const left=38,right=8,plotW=w-left-right,barW=plotW/N;
+ const displayY=value=>{const n=Math.max(0,Math.min(1,(value-floor)/range));return h-Math.pow(n,.68)*h};
  // Filled spectrum curve
  ctx.beginPath();ctx.moveTo(left,h);
  for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=displayY(levels[i]+20);x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
@@ -176,7 +177,8 @@ async function start(){
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   await audioCtx.resume();analyser=audioCtx.createAnalyser();analyser.fftSize=32768;analyser.minDecibels=-110;analyser.maxDecibels=0;analyser.smoothingTimeConstant=0;
-  source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);\n  const awake=await keepScreenAwake();
+  source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);
+  const awake=await keepScreenAwake();
   levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);lastPeak=-110;frozen=false;
   $('dot').classList.add('live');$('status').textContent='ANALISANDO';$('notice').textContent=awake?'Microfone ativo. A tela será mantida ligada durante a análise.':'Microfone ativo. Seu navegador pode suspender a análise se a tela apagar; mantenha o app aberto.';
   $('freeze').disabled=false;$('stop').disabled=false;$('freeze').textContent='Ⅱ CONGELAR';
