@@ -78,8 +78,12 @@ function draw(){
  const left=38,right=8,plotW=w-left-right,barW=plotW/N;
  // Render the selected graph style without changing audio measurements.
  const mode=$('graphMode').value;
- const visualBoost=(mode==='bars'||mode==='hybrid')?30:20;
- const displayY=value=>{const n=Math.max(0,Math.min(1,(value+visualBoost-floor)/range));return h-Math.pow(n,.58)*h};
+ // Use the selected floor as a true noise gate; amplify only levels above it.
+ const displayY=value=>{
+  if(value<=floor)return h;
+  const n=Math.max(0,Math.min(1,(value-floor)/range));
+  return h-Math.pow(n,.58)*h;
+ };
  const curvePath=()=>{
   ctx.beginPath();
   for(let i=0;i<N;i++){
@@ -99,7 +103,7 @@ function draw(){
  let strongest=-110,strongestIndex=-1;
  for(let i=0;i<N;i++){
   const bw=Math.max(1,barW*.62),x=left+i*barW+(barW-bw)/2;
-  const shown=levels[i]+visualBoost,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(levels[i]);
+  const shown=levels[i],v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(levels[i]);
   if(mode==='bars'||mode==='hybrid'){
    ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';
    ctx.fillRect(x,y,bw,Math.max(1,h-y));
