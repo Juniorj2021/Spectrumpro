@@ -15,8 +15,8 @@
 :root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#223247;--muted:#8293a8;--cyan:#26d9ff;--lime:#c5ff45;--white:#f3f7fc;--red:#ff5d70}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#16304a 0,#080d16 52%);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .app{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px) 35px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2b6076;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12384a,#101a29);color:var(--cyan);font-size:22px;box-shadow:0 0 24px #26d9ff20}.brand h1{font-size:19px;letter-spacing:.16em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:2px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{width:8px;height:8px;border-radius:50%;background:#627286}.dot.live{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(260px,46vh,470px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
-@media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:40vh;min-height:250px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
+.panel{background:linear-gradient(150deg,#121e2eeb,#0c1420f5);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 55px #0005}.visual{padding:15px 15px 10px}.visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:700}.readout{font-variant-numeric:tabular-nums;color:var(--lime);font-size:12px}.canvas-wrap{height:clamp(340px,55vh,560px);position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#091321,#080e18);border:1px solid #1b2b40}canvas{width:100%;height:100%;display:block}.scale{display:flex;justify-content:space-between;padding:9px 4px 1px;color:#71849b;font-size:10px;font-variant-numeric:tabular-nums}.controls{padding:16px;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c4058;border-radius:10px;padding:11px 16px;background:#172438;color:var(--white);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(100deg,#0d91b6,#176b88);border-color:#25c6e9;color:white;box-shadow:0 5px 20px #0ea5c733}.btn.stop{border-color:#74404b;color:#ff9eaa}.btn:disabled{opacity:.42;cursor:not-allowed}.btn:active{transform:translateY(1px)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}.control label{display:flex;justify-content:space-between;color:#a9b8c9;font-size:11px;margin-bottom:9px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{padding:13px 14px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;font-weight:750}.stat strong em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}.foot{color:#65778c;text-align:center;font-size:10px;margin:17px 0 0}.notice{color:#9aacc0;font-size:11px;margin-top:13px;min-height:16px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+@media(max-width:650px){.app{padding:15px 11px 25px}.brand h1{font-size:16px}.top{margin-bottom:15px}.visual{padding:11px}.canvas-wrap{height:52vh;min-height:340px}.controls{padding:13px}.control-grid{grid-template-columns:1fr 1fr;gap:15px}.stats{grid-template-columns:repeat(2,1fr)}.btn{flex:1;padding:10px 11px}.status{font-size:9px}}
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@
 const canvas=document.getElementById('spectrum'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const N=240,MIN=20,MAX=20000;
-let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
+let audioCtx=null,analyser=null,stream=null,source=null,raf=0,frozen=false,wakeLock=null,loopRunning=false,levels=new Float32Array(N),peaks=new Float32Array(N).fill(-110),peakTimes=new Float64Array(N),lastPeak=0,dominantHz=0,peakHz=0;
 const logMin=Math.log(MIN),logMax=Math.log(MAX);
 const hzAt=i=>Math.exp(logMin+(i/(N-1))*(logMax-logMin));
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
@@ -74,25 +74,25 @@ function draw(){
  for(let d=Math.ceil(floor/10)*10;d<=0;d+=10){let y=h-(d-floor)/range*h;ctx.strokeStyle=d===0?'#34475d':'#1b2a3c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillStyle='#71849b';ctx.fillText(d+'',5,y-4)}
  const marks=[20,50,100,200,500,1000,2000,5000,10000,20000];
  for(const f of marks){let x=36+(Math.log(f)-logMin)/(logMax-logMin)*(w-45);ctx.strokeStyle='#1b2a3c';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
- const left=38,right=8,plotW=w-left-right,barW=plotW/N;
+ const left=38,right=8,plotW=w-left-right,barW=plotW/N;\n const displayY=value=>{const n=Math.max(0,Math.min(1,(value-floor)/range));return h-Math.pow(n,.68)*h};
  // Filled spectrum curve
  ctx.beginPath();ctx.moveTo(left,h);
- for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=h-Math.max(0,Math.min(1,(levels[i]-floor)/range))*h;x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ for(let i=0;i<N;i++){let x=left+i*barW+barW*.5,y=displayY(levels[i]+20);x===left?ctx.moveTo(x,y):ctx.lineTo(x,y)}
  ctx.lineTo(left+plotW,h);ctx.closePath();
  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#c5ff45');grad.addColorStop(.38,'#26d9ff');grad.addColorStop(1,'#08749d');ctx.fillStyle=grad;ctx.globalAlpha=.17;ctx.fill();ctx.globalAlpha=1;
  let strongest=-110,strongestIndex=0;
  for(let i=0;i<N;i++){
   const x=left+i*barW+barW*.07,bw=Math.max(1,barW*.86);
   // Display lift improves visibility without altering the measured dB values.
-  const shown=levels[i]+8,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=h-v*h;
+  const shown=levels[i]+20,v=Math.max(0,Math.min(1,(shown-floor)/range)),y=displayY(shown);
   ctx.fillStyle=v>.78?'#c5ff45':v>.35?'#26d9ff':'#1686a9';ctx.fillRect(x,y,bw,Math.max(1,h-y));
-  const held=peaks[i]+8,py=h-Math.max(0,Math.min(1,(held-floor)/range))*h;
+  const held=peaks[i]+20,py=displayY(held);
   ctx.fillStyle='#dce8f4';ctx.fillRect(x,py,bw,2);
   if(peaks[i]>strongest){strongest=peaks[i];strongestIndex=i}
  }
  if(strongest>-109){
   peakHz=hzAt(strongestIndex);const px=left+(Math.log(peakHz)-logMin)/(logMax-logMin)*plotW;
-  const py=h-Math.max(0,Math.min(1,(strongest+8-floor)/range))*h;
+  const py=displayY(strongest+20);
   ctx.strokeStyle='#ff4058';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,Math.max(0,py-13));ctx.lineTo(px,Math.min(h,py+5));ctx.stroke();
   ctx.fillStyle='#ff4058';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
   ctx.font='bold 10px ui-sans-serif,system-ui';ctx.textAlign=px>w-95?'right':'left';ctx.fillText('PICO '+(peakHz>=1000?(peakHz/1000).toFixed(2)+' kHz':Math.round(peakHz)+' Hz'),px+(px>w-95?-6:6),Math.max(11,py-7));
@@ -139,27 +139,51 @@ function analyze(){
  $('average').innerHTML=(sum/N).toFixed(1)+' <em>dBFS</em>';
  $('maxPeak').innerHTML=max.toFixed(1)+' <em>dBFS</em>';
  $('peakRead').textContent='PEAK '+max.toFixed(1)+' dBFS';
- draw();raf=requestAnimationFrame(analyze);
+ draw();raf=requestAnimationFrame(()=>{loopRunning=false;analyze()});
 }
+async function keepScreenAwake(){
+ if(!('wakeLock'in navigator)){return false}
+ try{if(wakeLock&&!wakeLock.released)return true;wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null});return true}
+ catch(e){console.warn('Wake Lock indisponível:',e);return false}
+}
+async function recoverAudio(){
+ if(!analyser||frozen||document.visibilityState!=='visible')return;
+ try{
+  if(audioCtx&&audioCtx.state!=='running')await audioCtx.resume();
+  if(stream&&stream.getAudioTracks().some(t=>t.readyState==='live')){
+   $('status').textContent='ANALISANDO';$('dot').classList.add('live');
+   if(!loopRunning)analyze();
+  }else{
+   $('status').textContent='ÁUDIO INTERROMPIDO';
+   $('notice').textContent='A entrada do microfone foi interrompida pelo sistema. Toque em Iniciar microfone novamente.';
+  }
+ }catch(e){console.warn('Retomada de áudio:',e)}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&analyser&&!frozen){
+  keepScreenAwake();recoverAudio();
+ }
+});
+if(audioCtx){audioCtx.addEventListener('statechange',()=>{if(document.visibilityState==='visible'&&audioCtx&&audioCtx.state!=='running')recoverAudio()})}
 async function start(){
  try{
   $('start').disabled=true;$('notice').textContent='Solicitando permissão do microfone…';
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   await audioCtx.resume();analyser=audioCtx.createAnalyser();analyser.fftSize=32768;analyser.minDecibels=-110;analyser.maxDecibels=0;analyser.smoothingTimeConstant=0;
-  source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);
+  source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);\n  const awake=await keepScreenAwake();
   levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);lastPeak=-110;frozen=false;
-  $('dot').classList.add('live');$('status').textContent='ANALISANDO';$('notice').textContent='Microfone ativo. O áudio é processado somente neste aparelho.';
+  $('dot').classList.add('live');$('status').textContent='ANALISANDO';$('notice').textContent=awake?'Microfone ativo. A tela será mantida ligada durante a análise.':'Microfone ativo. Seu navegador pode suspender a análise se a tela apagar; mantenha o app aberto.';
   $('freeze').disabled=false;$('stop').disabled=false;$('freeze').textContent='Ⅱ CONGELAR';
   analyze();
  }catch(e){$('start').disabled=false;$('notice').textContent=e.name==='NotAllowedError'?'Permissão negada. Autorize o microfone nas configurações do navegador.':'Não foi possível iniciar o microfone. Verifique a conexão segura (HTTPS) e as permissões.';console.error(e)}
 }
 function stop(){
- cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
+ cancelAnimationFrame(raf);loopRunning=false;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();
  stream=null;audioCtx=null;analyser=null;source=null;frozen=false;$('start').disabled=false;$('freeze').disabled=true;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='AGUARDANDO ÁUDIO';$('notice').textContent='Captura encerrada. O áudio não foi armazenado.';$('dominant').innerHTML='— <em>Hz</em>';$('average').innerHTML='— <em>dBFS</em>';$('maxPeak').innerHTML='— <em>dBFS</em>';$('peakRead').textContent='PEAK — dBFS';levels.fill(-110);peaks.fill(-110);peakTimes.fill(0);draw();
 }
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
-$('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen)analyze()});
+$('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'▶ RETOMAR':'Ⅱ CONGELAR';$('notice').textContent=frozen?'Espectro congelado. Toque em Retomar para continuar.':'Análise em tempo real retomada.';if(!frozen){keepScreenAwake();analyze()}});
 $('sensitivity').addEventListener('input',e=>$('sensVal').textContent=Number(e.target.value).toFixed(1)+'×');
 $('smoothing').addEventListener('input',e=>$('smoothVal').textContent=e.target.value+'%');
 $('floor').addEventListener('input',e=>{$('floorVal').textContent='−'+Math.abs(+e.target.value)+' dB';draw()});
